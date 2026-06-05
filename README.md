@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Static Export & Search Filtering Test
 
-## Getting Started
+## 📝 プロジェクト概要
 
-First, run the development server:
+本プロジェクトは、他社所有の一般的なレンタルサーバー（Node.js非対応）へのFTPアップロード、およびクライアントへのソースコード納品を前提とした、**Next.js (App Router) による完全静的サイト（Static HTML Export）の構築検証**です。
+
+データソースとしてCSVを利用し、一覧ページでの高度なクライアントサイド検索・ページネーションと、各出展者の詳細ページの静的生成（SSG）を実装しています。
+
+## ✨ 実装・検証した主な機能と仕様
+
+### 1. インフラ・デプロイ環境の検証
+
+- **完全静的エクスポート (`out` フォルダ生成):** Node.js環境を持たない一般的なWebサーバーで動作することを検証済。
+- **リロードエラー対策:** `next.config.ts` の `trailingSlash: true` により、下層ページでの直接アクセスやリロード時の404エラーを回避。
+- **サブディレクトリ展開検証:** `basePath` の設定により、ルートドメインだけでなく `/expo2026/` のようなサブディレクトリ配下での正常動作を検証済。
+
+### 2. データ処理と静的生成 (SSG)
+
+- **CSVデータのパースと型定義:** `csv-parse` を用い、日本語ヘッダーのCSVデータを英語のキー（TypeScriptの型）に安全にマッピング。
+- **自動フリガナソート:** 抽出したデータをフリガナ基準（五十音順）で自動ソートしてUIへ渡す処理を実装。
+- **動的ルーティングの静的生成:** `generateStaticParams` を用い、CSV内の全出展者IDに基づいた詳細ページ (`/exhibitors/[id]`) の完全事前ビルドを実現。
+
+### 3. 高度なクライアントサイド検索とUI/UX
+
+- **複合検索（AND条件）:** キーワード検索、カテゴリー検索（複数選択/OR）、タグ検索（複数選択/OR）を組み合わせた絞り込み。
+- **選択肢の自動生成:** CSVデータから存在するカテゴリーとタグを自動抽出し、UI（ボタン）を動的に生成する拡張性の高い設計。
+- **URLクエリパラメータによる状態管理:** `?page=2&cat=IT` のように検索状態をURLに同期 (`router.push`)。これにより、詳細ページから**ブラウザバックした際に、1ページ目に戻らず元のスクロール位置と検索状態を完全に復元**するUXを実現。
+- **レスポンシブ・ページネーション:** PC環境では「...」を用いた省略アルゴリズム、SP環境ではシンプルな「前へ/次へ」ボタンへCSSのみで切り替わるUIをコンポーネント化。
+
+---
+
+## 🛠️ 開発環境
+
+- **Framework:** Next.js 16.2 (App Router)
+- **Styling:** Tailwind CSS
+- **Language:** TypeScript
+- **Data Source:** CSV (`csv-parse/sync`)
+
+---
+
+## 🚀 ビルドと納品（デプロイ）の手順
+
+本システムは、以下の手順でHTML一式を生成し、FTPでアップロードするだけで稼働します。
+
+### 1. データの更新
+
+出展者データを更新する場合は、`data/exhibitors.csv` を編集します。
+※文字化け防止のため、VS Code等のテキストエディタ、またはGoogleスプレッドシート（CSVダウンロード）での編集を推奨します。
+
+### 2. 静的ファイルのビルド
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 初回のみパッケージをインストール
+npm install
+
+# 静的HTMLの書き出し（out フォルダが生成されます）
+npm run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
