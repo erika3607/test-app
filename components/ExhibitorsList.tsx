@@ -194,6 +194,7 @@ export default function ExhibitorsList({ exhibitors }: { exhibitors: Exhibitor[]
               <div className="border border-gray-200 p-6 rounded-xl shadow-sm hover:shadow-md transition bg-white h-full text-black flex flex-col">
                 <p className="text-xs text-gray-400 mb-1">{ex.ruby}</p>
                 <h2 className="font-bold text-xl mb-3 text-gray-800">{ex.name}</h2>
+                <img src={ex.logo} alt="" />
                 <div className="mb-4">
                   <span className="inline-block bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded font-medium border border-blue-100">
                     {ex.category}
