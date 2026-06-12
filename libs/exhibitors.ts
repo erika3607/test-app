@@ -9,6 +9,7 @@ export interface Exhibitor {
   tags: string[];
   category: string;
   description: string;
+  logo: string;
 }
 
 export function getExhibitors(): Exhibitor[] {
@@ -28,6 +29,7 @@ export function getExhibitors(): Exhibitor[] {
     tags: record["タグ"] ? record["タグ"].split(",") : [],
     category: record["カテゴリー"],
     description: record["PRテキスト"],
+    logo: record["ロゴ"],
   }));
 
   exhibitors.sort((a, b) => a.ruby.localeCompare(b.ruby, "ja"));
