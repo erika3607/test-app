@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Access from "@/components/Access";
 
 export default function Home() {
   return (
@@ -20,6 +21,8 @@ export default function Home() {
         >
           全ての出展者一覧を見る
         </Link>
+
+        <Access />
       </div>
     </main>
   );
