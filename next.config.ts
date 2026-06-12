@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     unoptimized: true, // 静的出力ではNext.js標準の画像最適化サーバーが使えないため必須
   },
   // サブディレクトリにアップする場合
-  basePath: "/expo2026",
+  // basePath: "/expo2026",
 };
 
 export default nextConfig;
